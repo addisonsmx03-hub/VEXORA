@@ -58,7 +58,7 @@ nav a:hover{color:var(--text);background:color-mix(in srgb,var(--panel) 80%,tran
 .product{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.28s ease;animation:rise .5s both;display:flex;flex-direction:column;height:100%}
 .product:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 18px 38px #0006}
 .img-box{width:100%;aspect-ratio:16/10;background:var(--panel2);overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:zoom-in;position:relative}
-.img-zoom-hint{position:absolute;bottom:8px;left:8px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--text);font-size:11px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);opacity:0;transition:.2s;pointer-events:none}
+.img-zoom-hint{position:absolute;bottom:8px;inset-inline-start:8px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--text);font-size:11px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);opacity:0;transition:.2s;pointer-events:none}
 .img-box:hover .img-zoom-hint{opacity:1}
 .product img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .product:hover img{transform:scale(1.04)}
@@ -76,9 +76,9 @@ nav a:hover{color:var(--text);background:color-mix(in srgb,var(--panel) 80%,tran
 .pd-img-stage{background:radial-gradient(circle at center,var(--panel) 0%,var(--bg) 100%);padding:18px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative;min-height:260px;max-height:56vh;overflow:auto}
 .pd-img-stage img{max-width:100%;max-height:50vh;object-fit:contain;border-radius:12px;box-shadow:0 12px 35px #0008;transition:transform .25s ease;cursor:zoom-in}
 .pd-img-stage img.zoomed{transform:scale(1.65);cursor:zoom-out;transform-origin:center center}
-.pd-close{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:22px;display:flex;align-items:center;justify-content:center;z-index:2}
+.pd-close{position:absolute;top:14px;inset-inline-start:14px;width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:22px;display:flex;align-items:center;justify-content:center;z-index:2}
 .pd-close:hover{border-color:var(--cyan);color:var(--cyan)}
-.pd-zoom-tip{position:absolute;bottom:10px;right:14px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:4px 10px;border-radius:99px;pointer-events:none}
+.pd-zoom-tip{position:absolute;bottom:10px;inset-inline-end:14px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:4px 10px;border-radius:99px;pointer-events:none}
 .pd-info{padding:20px 22px 24px}
 .pd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .pd-title{font-size:clamp(19px,3vw,24px);font-weight:900;margin:8px 0 0;line-height:1.35}
@@ -99,8 +99,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 .admin-list{display:grid;gap:8px;margin-top:14px;max-height:260px;overflow:auto}
 .admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:10px}
 .small{font-size:12px;color:var(--muted);line-height:1.7}
-.close{float:left;background:transparent;border:0;color:var(--text);font-size:24px}
-.toast{position:fixed;bottom:20px;right:20px;max-width:calc(100vw - 40px);background:var(--panel);border:1px solid var(--cyan);color:var(--text);padding:12px 18px;border-radius:12px;z-index:60;box-shadow:0 10px 30px #0008;display:none;font-size:14px}
+.close{float:inline-start;background:transparent;border:0;color:var(--text);font-size:24px}
+.toast{position:fixed;bottom:20px;inset-inline-end:20px;max-width:calc(100vw - 40px);background:var(--panel);border:1px solid var(--cyan);color:var(--text);padding:12px 18px;border-radius:12px;z-index:60;box-shadow:0 10px 30px #0008;display:none;font-size:14px}
 .export-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:15px}
 .review-card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;height:100%}
 .review-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <p id="heroDesc">وجهتك الأولى للحصول على أفضل المنتجات الرقمية، البطاقات، والاشتراكات بأعلى جودة وأسرع تسليم فوري.</p>
     <div class="hero-cta-row">
       <button class="btn btn-hero" id="browseProductsBtn">🛍️ تصفح المنتجات</button>
-      <div class="stat visitors" id="visitorsBox" title="عدد الزوار الحقيقيين للمتجر"><span id="visitorsLabel">👁️ الزائرين:</span> <strong id="visitorCount">1</strong></div>
+      <div class="stat visitors" id="visitorsBox" title="عدد زيارات المتجر"><span id="visitorsLabel">👁️ الزائرين:</span> <strong id="visitorCount">1</strong></div>
     </div>
     <div class="stats" id="featuresBar">
       <div class="stat" id="feat1">⚡ تسليم فوري ومضمون</div>
@@ -177,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     </div>
   </section>
 
-  <div id="storeContent" class="store-content">
+  <div id="storeContent" class="store-content active">
     <section class="section wrap" id="products">
       <div class="section-head">
         <div>
@@ -234,8 +234,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
       <div class="product" style="padding:20px;height:auto">
         <p id="contactDesc" style="color:var(--muted);line-height:1.9">يمكنك التواصل عبر واتساب أو البريد الإلكتروني مباشرة للاستفسار والطلب.</p>
         <div class="actions">
-          <a id="whatsLink" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration:none">واتساب</a>
-          <a id="mailLink" class="btn secondary" href="#" style="text-decoration:none">البريد الإلكتروني</a>
+          <a id="whatsLink" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;opacity:.5">واتساب</a>
+          <a id="mailLink" class="btn secondary" href="#" style="text-decoration:none;opacity:.5">البريد الإلكتروني</a>
         </div>
       </div>
     </section>
@@ -244,14 +244,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year"></span> VEXORA. <span id="rightsText">جميع الحقوق محفوظة.</span></span>
+    <span>© <span id="year">2026</span> VEXORA. <span id="rightsText">جميع الحقوق محفوظة.</span></span>
     <span id="footerStoreTag">متجر المنتجات الرقمية</span>
   </div>
 </footer>
 
 <div class="overlay" id="loginOverlay">
   <div class="modal" style="max-width:390px">
-    <button class="close" data-close>×</button>
+    <button class="close" data-close="">×</button>
     <h2>دخول الإدارة</h2>
     <p class="small">أدخل كلمة مرور لوحة الإدارة للمتابعة.</p>
     <input class="field" id="adminPassword" type="password" placeholder="كلمة المرور">
@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 
 <div class="overlay" id="adminOverlay">
   <div class="modal">
-    <button class="close" data-close>×</button>
+    <button class="close" data-close="">×</button>
     <h2>لوحة إدارة VEXORA الشاملة</h2>
     <p class="small">تحكم كامل في المنتجات، النصوص، الألوان، الأقسام، التعليقات، وبيانات التواصل.</p>
 
@@ -288,7 +288,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
         <input class="field" id="pDescEn" placeholder="Short Description (English - اختياري)">
         <div class="full">
           <label class="btn secondary" for="pImageFile" style="display:inline-block">📸 إضافة صورة من الألبوم</label>
-          <input id="pImageFile" type="file" accept="image/*" hidden>
+          <input id="pImageFile" type="file" accept="image/*" hidden="">
           <img id="imagePreview" class="preview" alt="معاينة الصورة">
         </div>
       </div>
@@ -303,10 +303,5 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <div id="tabCustomize" class="admin-tab-panel" style="display:none">
       <h3>🎨 ألوان المتجر وسعر الصرف (USD)</h3>
       <div class="formgrid">
-        <div class="color-field">
-          <span>الخلفية الرئيسية</span>
-          <input type="color" id="colBg" value="#070b14">
-        </div>
-        <div class="color-field">
-          <span>لون البطاقات</span>
-     
+        <div class="color-field"><span>الخلفية الرئيسية</span><input type="color" id="colBg" value="#070b14"></div>
+        <div class="colo
